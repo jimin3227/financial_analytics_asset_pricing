@@ -1,67 +1,70 @@
 # Empirical Asset Pricing  
-**Market Efficiency, Seasonality, and Return Predictability**
+**Seasonality, Return Predictability, and Cross-Sectional Evidence**
 
-This repository contains an empirical analysis of market efficiency and return predictability using portfolio-level return data.
+This repository presents an empirical analysis of asset pricing anomalies using portfolio-level return data.  
 
-The project examines whether expected returns are related to past returns and calendar-based seasonal patterns, following classical methodologies in empirical asset pricing.
+The project investigates whether expected returns exhibit **calendar-based seasonality** and **predictable cross-sectional patterns**, following classical methodologies in empirical asset pricing.
+
+The analysis is conducted at the **portfolio level**, allowing systematic patterns to be evaluated across size- and return-sorted portfolios.
 
 ---
 
 ## 📖 Overview
 
-The analysis focuses on well-documented anomalies in financial markets, including:
+The analysis focuses on well-documented empirical phenomena in financial markets, including:
 
-- Seasonal return patterns (January and December effects)
-- The relation between past returns and expected returns
-- Cross-sectional predictability across size- and return-sorted portfolios
+- **Seasonal return patterns**, with particular emphasis on January and December effects  
+- **Return predictability** based on past performance over multiple horizons  
+- **Cross-sectional variation in expected returns** across portfolios  
 
-The goal is to evaluate whether these patterns provide evidence for or against market efficiency, and how they can be interpreted within standard asset pricing frameworks.
+The objective is to assess whether these patterns provide evidence for deviations from strict market efficiency and how they can be interpreted within standard asset pricing frameworks.
 
 ---
 
 ## 🔍 Key Questions
 
-- Do portfolio returns exhibit statistically significant January or December seasonality?
-- How do returns from February–December compare to January returns across portfolios?
-- Is there systematic predictability in returns based on past 1-month, 12-month, and 60-month performance?
-- Are the observed patterns consistent with or contradictory to the Efficient Markets Hypothesis?
+- Do portfolio excess returns exhibit statistically significant **January or December seasonality**?
+- How do January and December returns compare to returns during non-seasonal months (Feb–Nov)?
+- Is there systematic **cross-sectional predictability** in returns based on lagged returns measured over short-, medium-, and long-term horizons?
+- Are the observed patterns consistent with, or challenging to, the **Efficient Markets Hypothesis (EMH)**?
 
 ---
 
 ## 🛠 Methodology
 
-The project employs standard empirical asset pricing techniques and follows a structured empirical workflow:
+The project follows a structured empirical asset pricing workflow:
 
-1. **Seasonality Analysis**  
-   Portfolio excess returns are regressed on calendar dummy variables to estimate January- and December-specific seasonal effects.  
-   This allows mean returns in January and December to be compared against returns in other months.
+### 1. Seasonality Tests (Calendar Effects)
+- Monthly **excess returns** are constructed by aligning portfolio returns with the risk-free rate.
+- Portfolio-by-portfolio **dummy regressions** are estimated to test for January and December effects:
 
-2. **Return Predictability Analysis**  
-   The relation between past returns and expected returns is examined using the Fama–MacBeth (1973) methodology.  
-   Monthly cross-sectional regressions are run using lagged returns measured over 1-month, 12-month, and 60-month horizons, with coefficients averaged over time and evaluated using time-series t-statistics.
+\[
+R^e_{i,t} = \alpha_i + \beta_i \cdot Jan_t + \gamma_i \cdot Dec_t + \varepsilon_{i,t}
+\]
 
-3. **Portfolio Strategy Construction**  
-   The empirical findings are combined to construct trading strategies that exploit documented seasonal and return-based patterns.  
-   Strategy performance is summarized using time-series means and standard deviations of excess returns.
+- The coefficients on the dummy variables represent **seasonal “extra” mean returns**, with statistical significance assessed using t-statistics and p-values.
 
-All returns are analyzed in excess of the risk-free rate.
+### 2. Return Predictability (Fama–MacBeth Regressions)
+- Cross-sectional return predictability is examined using the **Fama–MacBeth (1973)** two-step procedure.
+- Monthly cross-sectional regressions relate portfolio excess returns to lagged returns measured over:
+  - 1-month (short-term)
+  - 12-month (momentum)
+  - 60-month (long-term reversal)
+- Coefficients are averaged over time and evaluated using time-series t-statistics to assess economic and statistical significance.
+
+### 3. Portfolio-Level Interpretation
+- Results are analyzed across different portfolio groups to identify:
+  - Which portfolios exhibit the strongest seasonal effects
+  - How predictability varies across short-term, momentum, and long-term horizons
+- Emphasis is placed on **interpretability and economic intuition**, rather than purely mechanical significance.
+
+All analyses are conducted using excess returns to maintain consistency with asset pricing theory.
 
 ---
 
-## 📊 Analysis Summary
+## 📊 Key Findings
 
-- January seasonality is pronounced for certain portfolios, particularly small and past-losing portfolios
-- December effects differ in magnitude and direction from January effects
-- Past returns exhibit both short-term continuation and long-term reversal patterns
-- These findings highlight empirical deviations from strict market efficiency, while remaining subject to statistical, economic, and transaction-cost-based explanations
-
----
-
-## 📂 Repository Structure
-
-```text
-├── data/              # Portfolio return data
-├── notebooks/         # Empirical analysis and regressions
-├── figures/           # Tables and visualizations
-├── results/           # Regression outputs and summary statistics
-├── README.md
+- January effects are more pronounced for certain portfolios, particularly those associated with smaller size or weaker past performance.
+- December effects differ in magnitude and direction from January effects, suggesting distinct seasonal mechanisms.
+- Lagged returns exhibit both **short-term continuation** and **long-term reversal**, consistent with established empirical asset pricing evidence.
+- Overall, the findings document systematic deviations from strict market efficiency, while remaining subject to alternative explanations such as risk compensation, data-snooping concerns, and transaction costs.
