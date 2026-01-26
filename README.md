@@ -36,12 +36,7 @@ The project follows a structured empirical asset pricing workflow:
 
 ### 1. Seasonality Tests (Calendar Effects)
 - Monthly **excess returns** are constructed by aligning portfolio returns with the risk-free rate.
-- Portfolio-by-portfolio **dummy regressions** are estimated to test for January and December effects:
-
-\[
-R^e_{i,t} = \alpha_i + \beta_i \cdot Jan_t + \gamma_i \cdot Dec_t + \varepsilon_{i,t}
-\]
-
+- Portfolio-by-portfolio **dummy regressions** are estimated to test for January and December effects.
 - The coefficients on the dummy variables represent **seasonal “extra” mean returns**, with statistical significance assessed using t-statistics and p-values.
 
 ### 2. Return Predictability (Fama–MacBeth Regressions)
